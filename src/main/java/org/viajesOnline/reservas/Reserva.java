@@ -91,7 +91,7 @@ public class Reserva {
     }
 
     public float precioFinalReserva() {
-        return (float) detalleReserva.getServicios().stream().mapToDouble(Item::precioFinal).sum();
+        return (float) detalleReserva.precioTotalServicios();
     }
 
     public void decrementarCupo() {

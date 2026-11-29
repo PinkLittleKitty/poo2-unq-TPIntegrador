@@ -8,7 +8,6 @@ import java.util.List;
 
 public class Catalogo {
     private final List<Item> items = new ArrayList<>();
-//    private final List<Reserva> reservas = new ArrayList<>();
     private static Catalogo instance;
 
     private Catalogo() {} // Private constructor

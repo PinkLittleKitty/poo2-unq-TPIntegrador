@@ -10,7 +10,7 @@ import java.util.stream.Collectors;
 public class ServicioMasReservado implements Reporte {
 
     private Periodo periodo;
-    private GestorReservas reservas = GestorReservas.getInstance();
+    private GestorReservas gestorReservas = GestorReservas.getInstance();
 
     public ServicioMasReservado(Periodo periodo) {
         this.periodo = periodo;
@@ -20,7 +20,7 @@ public class ServicioMasReservado implements Reporte {
     public void accept(FormatoVisitanteReportes v){ v.visitar(this); }
 
     public Map<Item, EstadisticaServicio> calcularDatos() {
-        return reservas.getReservas().stream()
+        return gestorReservas.getReservas().stream()
                 .filter(r -> r.getFechaCompra() != null && periodo.incluye(r.getFechaCompra())) //r.fueCompradaEn(periodo)
                 .flatMap(r -> r.getDetalle().getServicios().stream())
                 .collect(Collectors.groupingBy(Function.identity(), Collectors.collectingAndThen(

@@ -75,10 +75,6 @@ public abstract class Item {
     return this.calendarioCupos.getCuposPorDia(periodo);
   }
 
-  public Map<LocalDate, Cupo> getCuposPorDia() {
-    return this.calendarioCupos.getCuposPorDia();
-  }
-
   public Cupo getCupoDelDia(LocalDate dia) {
     return this.calendarioCupos.getCupoDelDia(dia);
   }

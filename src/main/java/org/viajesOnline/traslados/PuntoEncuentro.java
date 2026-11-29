@@ -1,6 +1,6 @@
 package org.viajesOnline.traslados;
 
-public class PuntoEncuentro implements Traslado{
+public class PuntoEncuentro implements Costo {
 
     private boolean hayGuiasDisponibles = true;
     private LugarPuntoEncuentroMock puntoEncuentro;
@@ -37,6 +37,6 @@ public class PuntoEncuentro implements Traslado{
     public float precioEnPuntoEncuentro(){return precioEnPuntoEncuentro;}
 
     @Override
-    public float calcularCosto(ContextoTraslado c){return this.precioEnPuntoEncuentro();}
+    public float calcularCosto(Traslado c){return this.precioEnPuntoEncuentro();}
 
 }

@@ -9,6 +9,7 @@ import org.viajesOnline.items.ServicioIndividual;
 import org.viajesOnline.documento.GestorDeDocumentos;
 import org.viajesOnline.reservas.Reserva;
 import org.viajesOnline.reservas.Cupo;
+import org.viajesOnline.utils.CalendarioCupos;
 import org.viajesOnline.utils.Periodo;
 import org.viajesOnline.utils.Usuario;
 
@@ -48,38 +49,34 @@ class ReportesVisitorTest {
         hotelCentral = new ServicioIndividual(
                 "Noche de Hotel Central",
                 "Un hotel en el centro",
-                10,
+                new CalendarioCupos(vigenciaEnero, 10),
                 1,
                 "Hilton",
                 1500.0,
-                Categoria.ALOJAMIENTO,
-                vigenciaEnero);
+                Categoria.ALOJAMIENTO);
 
         excursionMuseo = new ServicioIndividual(
                 "Excursión Guiada Museo",
                 "Recorrido guiado",
-                15,
+                new CalendarioCupos(vigenciaEnero, 15),
                 2,
                 "Malba",
                 2000.0,
-                Categoria.EXCURSION,
-                vigenciaEnero);
+                Categoria.EXCURSION);
 
         trasladoAeropuerto = new ServicioIndividual(
-                "Traslado Aeropuerto-Hotel",
-                "Traslado privado",
-                8,
+                "Costo Aeropuerto-Hotel",
+                "Costo privado",
+                new CalendarioCupos(vigenciaEnero, 8),
                 3,
                 "Chofer privado",
                 2000.0,
-                Categoria.ALQUILER_DE_AUTOS,
-                vigenciaEnero);
+                Categoria.ALQUILER_DE_AUTOS);
 
         packEscapadaUrbana = new Paquete(
                 "Pack Escapada Urbana",
-                "Hotel + Excursión + Traslado",
-                5,
-                vigenciaEnero,
+                "Hotel + Excursión + Costo",
+                new CalendarioCupos(vigenciaEnero, 5),
                 Categoria.EXCURSION,
                 "ProveedorA");
 
@@ -102,23 +99,23 @@ class ReportesVisitorTest {
         packEscapadaUrbana.darDescuento(10);
 
         Reserva r1 = crearReserva(LocalDate.of(2026, 1, 12));
-        r1.getSolicitud().agregarServicio(packEscapadaUrbana);
-        r1.getSolicitud().agregarServicio(hotelCentral);
+        r1.getDetalle().agregarServicio(packEscapadaUrbana);
+        r1.getDetalle().agregarServicio(hotelCentral);
 
         Reserva r2 = crearReserva(LocalDate.of(2026, 1, 15));
-        r2.getSolicitud().agregarServicio(packEscapadaUrbana);
-        r2.getSolicitud().agregarServicio(hotelCentral);
-        r2.getSolicitud().agregarServicio(excursionMuseo);
+        r2.getDetalle().agregarServicio(packEscapadaUrbana);
+        r2.getDetalle().agregarServicio(hotelCentral);
+        r2.getDetalle().agregarServicio(excursionMuseo);
 
         Reserva r3 = crearReserva(LocalDate.of(2026, 1, 20));
-        r3.getSolicitud().agregarServicio(packEscapadaUrbana);
+        r3.getDetalle().agregarServicio(packEscapadaUrbana);
 
         Reserva reservaSinFecha = crearReserva(null);
-        reservaSinFecha.getSolicitud().agregarServicio(trasladoAeropuerto);
+        reservaSinFecha.getDetalle().agregarServicio(trasladoAeropuerto);
 
         Reserva reservaFueraDePeriodo = crearReserva(LocalDate.of(2026, 2, 20));
         reservaFueraDePeriodo.setFechaCompra(LocalDate.of(2026, 2, 10));
-        reservaFueraDePeriodo.getSolicitud().agregarServicio(trasladoAeropuerto);
+        reservaFueraDePeriodo.getDetalle().agregarServicio(trasladoAeropuerto);
 
         catalogo.addItem(hotelCentral);
         catalogo.addItem(excursionMuseo);
@@ -136,30 +133,27 @@ class ReportesVisitorTest {
     @Test
     void servicioMasReservadoExporta() {
         Reporte reporte = generador.serviciosMasReservados(periodoReporte);
-
-        assertEquals("Servicio,Reservas\n"
-                        + "Pack Escapada Urbana,3\n"
-                        + "Noche de Hotel Central,2\n"
-                        + "Excursión Guiada Museo,1",
+        assertEquals("Servicio,Reservas,Precio Promedio\n"
+                        + "Pack Escapada Urbana,3,4950.00\n"
+                        + "Noche de Hotel Central,2,1500.00\n"
+                        + "Excursión Guiada Museo,1,2000.00",
                 generador.exportar(reporte, new FormatoCsv()));
-
         assertEquals(
                 "<h2>Servicios mas reservados</h2>\n"
                         + "<table>\n"
-                        + "<thead><tr><th>Servicio</th><th>Reservas</th></tr></thead>\n"
+                        + "<thead><tr><th>Servicio</th><th>Reservas</th><th>Precio Promedio</th></tr></thead>\n"
                         + "<tbody>\n"
-                        + "<tr><td>Pack Escapada Urbana</td><td>3</td></tr>\n"
-                        + "<tr><td>Noche de Hotel Central</td><td>2</td></tr>\n"
-                        + "<tr><td>Excursión Guiada Museo</td><td>1</td></tr>\n"
+                        + "<tr><td>Pack Escapada Urbana</td><td>3</td><td>$4950.00</td></tr>\n"
+                        + "<tr><td>Noche de Hotel Central</td><td>2</td><td>$1500.00</td></tr>\n"
+                        + "<tr><td>Excursión Guiada Museo</td><td>1</td><td>$2000.00</td></tr>\n"
                         + "</tbody>\n"
                         + "</table>",
                 generador.exportar(reporte, new FormatoHtml()));
-
         assertEquals(
                 "Servicios más reservados\n"
-                        + "- Pack Escapada Urbana: 3 reservas\n"
-                        + "- Noche de Hotel Central: 2 reservas\n"
-                        + "- Excursión Guiada Museo: 1 reservas",
+                        + "- Pack Escapada Urbana: 3 reservas (Precio promedio: $4950.00)\n"
+                        + "- Noche de Hotel Central: 2 reservas (Precio promedio: $1500.00)\n"
+                        + "- Excursión Guiada Museo: 1 reservas (Precio promedio: $2000.00)",
                 generador.exportar(reporte, new FormatoTextoPlano()));
     }
 

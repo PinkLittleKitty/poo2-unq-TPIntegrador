@@ -2,7 +2,7 @@ package org.viajesOnline.trasladoTest;
 import org.junit.jupiter.api.BeforeEach;
 
 import org.junit.jupiter.api.Test;
-import org.viajesOnline.traslados.ContextoTraslado;
+import org.viajesOnline.traslados.Traslado;
 import org.viajesOnline.traslados.TrasladoStandard;
 
 import org.viajesOnline.traslados.DireccionMock;
@@ -42,7 +42,7 @@ public class CostoTrasladoStandardTest {
 
     @Test
     void calcularCostoLlamaAPlataforma() {
-        ContextoTraslado contexto = mock(ContextoTraslado.class);
+        Traslado contexto = mock(Traslado.class);
         when(contexto.cantPasajeros()).thenReturn(3);
         when(plataforma.estimarTraslado(3, direccionDestino)).thenReturn(500f);
 

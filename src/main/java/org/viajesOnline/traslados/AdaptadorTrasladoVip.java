@@ -1,6 +1,6 @@
 package org.viajesOnline.traslados;
 
-public class AdaptadorTrasladoVip implements Traslado {
+public class AdaptadorTrasladoVip implements Costo {
 
     private TrasladoVip trasladoVip;
 
@@ -14,7 +14,7 @@ public class AdaptadorTrasladoVip implements Traslado {
     public void setTrasladoVip(TrasladoVip trasladoVip) {this.trasladoVip = trasladoVip;}
 
     @Override
-    public float calcularCosto(ContextoTraslado c){
+    public float calcularCosto(Traslado c){
 
         return trasladoVip.calcularCosto(c.precioReserva());
     }

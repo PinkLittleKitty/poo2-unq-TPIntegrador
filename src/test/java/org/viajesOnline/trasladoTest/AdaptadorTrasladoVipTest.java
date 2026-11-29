@@ -3,7 +3,7 @@ package org.viajesOnline.trasladoTest;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.viajesOnline.traslados.AdaptadorTrasladoVip;
-import org.viajesOnline.traslados.ContextoTraslado;
+import org.viajesOnline.traslados.Traslado;
 import org.viajesOnline.traslados.TrasladoVip;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -15,12 +15,12 @@ public class AdaptadorTrasladoVipTest {
     private TrasladoVip otroTrasladoVipMock;
     private TrasladoVip trasladoVipMock;
     private AdaptadorTrasladoVip adaptadorTrasladoVip;
-    private ContextoTraslado contextoTrasladoMock;
+    private Traslado contextoTrasladoMock;
 
     @BeforeEach
     void setUp() {
 
-        contextoTrasladoMock = mock(ContextoTraslado.class);
+        contextoTrasladoMock = mock(Traslado.class);
         trasladoVipMock = mock(TrasladoVip.class);
         otroTrasladoVipMock = mock(TrasladoVip.class);
         adaptadorTrasladoVip = new AdaptadorTrasladoVip(trasladoVipMock);

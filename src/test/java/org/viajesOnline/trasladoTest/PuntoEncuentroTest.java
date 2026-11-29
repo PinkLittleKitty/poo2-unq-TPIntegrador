@@ -10,7 +10,7 @@ import static org.mockito.Mockito.verify;
 
 public class PuntoEncuentroTest {
 
-    private ContextoTraslado contextoTrasladoMock;
+    private Traslado contextoTrasladoMock;
     private PuntoEncuentro puntoEncuentro;
     private LugarPuntoEncuentroMock terminalMock;
     private LugarPuntoEncuentroMock aeropueroMock;
@@ -20,7 +20,7 @@ public class PuntoEncuentroTest {
 
         terminalMock = mock(LugarPuntoEncuentroMock.class);
         aeropueroMock = mock(LugarPuntoEncuentroMock.class);
-        contextoTrasladoMock = mock(ContextoTraslado.class);
+        contextoTrasladoMock = mock(Traslado.class);
 
         puntoEncuentro = new PuntoEncuentro(terminalMock,false);
     }

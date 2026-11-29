@@ -45,8 +45,7 @@ public class Reserva {
         return this.estadoActual;
     }
 
-    ///TO DO combiar nombre del metodo a getDetalle     q
-    public DetalleReserva getSolicitud() {
+    public DetalleReserva getDetalle() {
         return this.detalleReserva;
     }
 
@@ -96,7 +95,7 @@ public class Reserva {
     }
 
     public void decrementarCupo() {
-        this.detalleReserva.decrementarCupo(this.periodo); //TODO: Ver is añadir comportamiento especial para paquete
+        this.detalleReserva.decrementarCupo(this.periodo);
     }
 
     public void incrementarCupo() {

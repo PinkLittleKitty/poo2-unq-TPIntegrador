@@ -20,10 +20,6 @@ public abstract class EstadoReserva {
         throw new UnsupportedOperationException("No se pueden agregar servicios en este estado de la reserva.");
     }
 
-    public void decrementarCupo(DetalleReserva detalleReserva) {
-        throw new UnsupportedOperationException("No se puede modificar el cupo en este estado de la reserva.");
-    }
-
     public void notificar(GestorDeDocumentos gestor, Reserva reserva, ObservadorCambioEstado observador) {}
 
     public double tasasReembolsables(Reserva r) {

@@ -7,13 +7,6 @@ import java.util.List;
 import java.util.Objects;
 
 public class GeneradorDeReportes {
-//    private final List<ServicioIndividual> servicios;
-//    private final List<Reserva> reservas;
-
-    public GeneradorDeReportes() {
-//        this.servicios = List.copyOf(servicios);
-//        this.reservas = List.copyOf(reservas);
-    }
 
     public ServicioMasReservado serviciosMasReservados(Periodo periodo) {
         return new ServicioMasReservado(periodo);

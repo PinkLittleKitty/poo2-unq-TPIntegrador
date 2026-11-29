@@ -1,6 +1,6 @@
 package org.viajesOnline.traslados;
 
-public class TrasladoStandard implements Traslado {
+public class TrasladoStandard implements Costo {
 
     private PlataformaTransporte plataforma;
     private DireccionMock direccionDestino;
@@ -13,7 +13,7 @@ public class TrasladoStandard implements Traslado {
     }
 
     @Override
-    public float calcularCosto(ContextoTraslado c) {
+    public float calcularCosto(Traslado c) {
 
         return plataforma.estimarTraslado(c.cantPasajeros(),direccionDestino);
     }

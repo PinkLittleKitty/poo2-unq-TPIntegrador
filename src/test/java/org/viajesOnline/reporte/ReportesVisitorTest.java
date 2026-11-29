@@ -65,8 +65,8 @@ class ReportesVisitorTest {
                 Categoria.EXCURSION);
 
         trasladoAeropuerto = new ServicioIndividual(
-                "Traslado Aeropuerto-Hotel",
-                "Traslado privado",
+                "Costo Aeropuerto-Hotel",
+                "Costo privado",
                 new CalendarioCupos(vigenciaEnero, 8),
                 3,
                 "Chofer privado",
@@ -75,7 +75,7 @@ class ReportesVisitorTest {
 
         packEscapadaUrbana = new Paquete(
                 "Pack Escapada Urbana",
-                "Hotel + Excursión + Traslado",
+                "Hotel + Excursión + Costo",
                 new CalendarioCupos(vigenciaEnero, 5),
                 Categoria.EXCURSION,
                 "ProveedorA");

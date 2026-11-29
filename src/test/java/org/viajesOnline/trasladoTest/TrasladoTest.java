@@ -7,15 +7,15 @@ import org.viajesOnline.traslados.*;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.*;
 
-public class ContextoTrasladoVipTest {
+public class TrasladoTest {
 
-    private ContextoTraslado contextoTraslado;
+    private Traslado traslado;
 
     private TrasladoVip trasladoVipMock;
     private TrasladoVip otroTrasladoVipMock;
     private Reserva reservaMock;
     private Reserva nuevaReservaMock;
-    private AdaptadorTrasladoVip adaptadorTrasladoVip;;
+    private AdaptadorTrasladoVip adaptadorTrasladoVip;
 
     @BeforeEach
     void setUp() {
@@ -25,7 +25,7 @@ public class ContextoTrasladoVipTest {
         otroTrasladoVipMock = mock(TrasladoVip.class);
         adaptadorTrasladoVip = new AdaptadorTrasladoVip(trasladoVipMock);
 
-        contextoTraslado = new ContextoTraslado(adaptadorTrasladoVip,4,reservaMock);
+        traslado = new Traslado(adaptadorTrasladoVip,4,reservaMock);
     }
 
     @Test
@@ -35,7 +35,7 @@ public class ContextoTrasladoVipTest {
         when(trasladoVipMock.calcularCosto(1000f)).thenReturn(900f);
 
 
-        assertEquals(900f, contextoTraslado.costoParaTipoDeTraslado(), 0.001f);
+        assertEquals(900f, traslado.costoParaTipoDeTraslado(), 0.001f);
 
         verify(reservaMock).precioFinalReserva();
         verify(trasladoVipMock).calcularCosto(1000f);
@@ -47,7 +47,7 @@ public class ContextoTrasladoVipTest {
         when(reservaMock.precioFinalReserva()).thenReturn(1000f);
         when(trasladoVipMock.calcularCosto(1000.0f)).thenReturn(900f);
 
-        float costo = (float) contextoTraslado.costoParaTipoDeTraslado();
+        float costo = (float) traslado.costoParaTipoDeTraslado();
         assertEquals(900f, costo,0.001f);
         verify(reservaMock).precioFinalReserva();
         verify(trasladoVipMock).calcularCosto(1000f);
@@ -55,7 +55,7 @@ public class ContextoTrasladoVipTest {
 
     @Test
     void cantPasajeros() {
-        assertEquals(4, contextoTraslado.cantPasajeros());
+        assertEquals(4, traslado.cantPasajeros());
     }
 
 }

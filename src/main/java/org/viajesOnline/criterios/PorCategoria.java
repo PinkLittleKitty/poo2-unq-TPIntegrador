@@ -10,8 +10,8 @@ public class PorCategoria implements Criterio {
   }
 
   @Override
-  public boolean satisfaceCriterio(Item cat) {
-    return this.getCategoria().equals(cat.categoria());
+  public boolean satisfaceCriterio(Item item) {
+    return this.getCategoria().equals(item.categoria());
   }
 
   public Categoria getCategoria() {

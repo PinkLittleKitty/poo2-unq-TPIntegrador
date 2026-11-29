@@ -8,7 +8,6 @@ import org.viajesOnline.items.Paquete;
 import org.viajesOnline.items.ServicioIndividual;
 import org.viajesOnline.documento.GestorDeDocumentos;
 import org.viajesOnline.reservas.Reserva;
-import org.viajesOnline.reservas.Cupo;
 import org.viajesOnline.utils.CalendarioCupos;
 import org.viajesOnline.utils.Periodo;
 import org.viajesOnline.utils.Usuario;
@@ -99,23 +98,23 @@ class ReportesVisitorTest {
         packEscapadaUrbana.darDescuento(10);
 
         Reserva r1 = crearReserva(LocalDate.of(2026, 1, 12));
-        r1.getDetalle().agregarServicio(packEscapadaUrbana);
-        r1.getDetalle().agregarServicio(hotelCentral);
+        r1.getDetalle().agregarItem(packEscapadaUrbana);
+        r1.getDetalle().agregarItem(hotelCentral);
 
         Reserva r2 = crearReserva(LocalDate.of(2026, 1, 15));
-        r2.getDetalle().agregarServicio(packEscapadaUrbana);
-        r2.getDetalle().agregarServicio(hotelCentral);
-        r2.getDetalle().agregarServicio(excursionMuseo);
+        r2.getDetalle().agregarItem(packEscapadaUrbana);
+        r2.getDetalle().agregarItem(hotelCentral);
+        r2.getDetalle().agregarItem(excursionMuseo);
 
         Reserva r3 = crearReserva(LocalDate.of(2026, 1, 20));
-        r3.getDetalle().agregarServicio(packEscapadaUrbana);
+        r3.getDetalle().agregarItem(packEscapadaUrbana);
 
         Reserva reservaSinFecha = crearReserva(null);
-        reservaSinFecha.getDetalle().agregarServicio(trasladoAeropuerto);
+        reservaSinFecha.getDetalle().agregarItem(trasladoAeropuerto);
 
         Reserva reservaFueraDePeriodo = crearReserva(LocalDate.of(2026, 2, 20));
         reservaFueraDePeriodo.setFechaCompra(LocalDate.of(2026, 2, 10));
-        reservaFueraDePeriodo.getDetalle().agregarServicio(trasladoAeropuerto);
+        reservaFueraDePeriodo.getDetalle().agregarItem(trasladoAeropuerto);
 
         catalogo.addItem(hotelCentral);
         catalogo.addItem(excursionMuseo);

@@ -79,7 +79,7 @@ public class Reserva {
 
     public void reembolsar() {
         double tasas = this.estadoActual.tasasReembolsables(this);
-        double costoServicios = this.detalleReserva.precioTotalServicios();
+        double costoServicios = this.detalleReserva.precioTotalItems();
         String cod = UUID.randomUUID().toString().substring(0, 8).toUpperCase();
 
         Documento voucher = new VoucherReembolso(cod, costoServicios, tasas);
@@ -91,7 +91,7 @@ public class Reserva {
     }
 
     public float precioFinalReserva() {
-        return (float) detalleReserva.precioTotalServicios();
+        return (float) detalleReserva.precioTotalItems();
     }
 
     public void decrementarCupo() {

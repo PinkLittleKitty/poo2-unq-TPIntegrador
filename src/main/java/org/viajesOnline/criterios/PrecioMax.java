@@ -25,7 +25,7 @@ public class PrecioMax implements Criterio{
   }
 
   @Override
-  public boolean satisfaceCriterio(Item cat) {
-    return this.getValor() >= cat.getPrecioBase();
+  public boolean satisfaceCriterio(Item item) {
+    return this.getValor() >= item.getPrecioBase();
   }
 }

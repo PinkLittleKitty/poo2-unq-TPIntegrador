@@ -90,7 +90,7 @@ class ReservaTest {
         Item servicioMock = mock(Item.class);
         when(servicioMock.precioFinal()).thenReturn(100.0);
 
-        nuevaReserva.getDetalle().agregarServicio(servicioMock);
+        nuevaReserva.getDetalle().agregarItem(servicioMock);
 
         assertEquals(100.0f, nuevaReserva.precioFinalReserva());
     }

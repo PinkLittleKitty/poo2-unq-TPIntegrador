@@ -10,7 +10,7 @@ public class NOT implements Criterio{
   }
 
   @Override
-  public boolean satisfaceCriterio(Item cat) {
-    return !crt1.satisfaceCriterio(cat);
+  public boolean satisfaceCriterio(Item item) {
+    return !crt1.satisfaceCriterio(item);
   }
 }

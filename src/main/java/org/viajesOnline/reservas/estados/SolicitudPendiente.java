@@ -16,7 +16,7 @@ public class SolicitudPendiente extends EstadoReserva {
 
     @Override
     public void agregarServicio(Item servicio, DetalleReserva detalleReserva) {
-        detalleReserva.agregarServicio(servicio);
+        detalleReserva.agregarItem(servicio);
     }
 
     @Override

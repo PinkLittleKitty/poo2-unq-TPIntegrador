@@ -13,14 +13,14 @@ public class DetalleReserva {
     /// TO DO AL SER UNA LISTA DE SERVICIOS Y PAQUETES NO DEBERIA DE SER ITEMS EL NOMBRE?
     private List<Item> items = new ArrayList<>();
 
-    public List<Item> getServicios() { return items; }
-    public int cantServicios() { return items.size(); }
+    public List<Item> getItems() { return items; }
+    public int cantItems() { return items.size(); }
 
-    public void agregarServicio(Item s) {
+    public void agregarItem(Item s) {
         items.add(s);
     }
 
-    public void eliminarServicio(Item s) {
+    public void eliminarItem(Item s) {
         items.remove(s);
     }
 
@@ -36,7 +36,7 @@ public class DetalleReserva {
         }
     }
 
-    public double precioTotalServicios() {
+    public double precioTotalItems() {
         return items.stream().mapToDouble(Item::precioFinal).sum();
     }
 }

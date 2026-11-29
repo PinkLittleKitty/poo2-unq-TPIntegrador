@@ -1,7 +1,6 @@
 package org.viajesOnline.reservasTest;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.Mockito.*;
 import org.viajesOnline.items.Item;
 import org.viajesOnline.reservas.DetalleReserva;
 import org.viajesOnline.utils.Periodo;
@@ -24,8 +23,8 @@ public class DetalleReservaTest {
         periodoMock = mock(Periodo.class);
 
 
-        detalleReserva.agregarServicio(servicioA);
-        detalleReserva.agregarServicio(servicioB);
+        detalleReserva.agregarItem(servicioA);
+        detalleReserva.agregarItem(servicioB);
     }
 
     @Test
@@ -45,11 +44,11 @@ public class DetalleReservaTest {
     }
 
     @Test
-    public void eliminarServicio() {
-        detalleReserva.eliminarServicio(servicioA);
+    public void eliminarItem() {
+        detalleReserva.eliminarItem(servicioA);
 
-        assertFalse(detalleReserva.getServicios().contains(servicioA));
-        assertTrue(detalleReserva.getServicios().contains(servicioB));
+        assertFalse(detalleReserva.getItems().contains(servicioA));
+        assertTrue(detalleReserva.getItems().contains(servicioB));
     }
 
     @Test
@@ -57,7 +56,7 @@ public class DetalleReservaTest {
         when(servicioA.precioFinal()).thenReturn(1500.0);
         when(servicioB.precioFinal()).thenReturn(2500.0);
 
-        double total = detalleReserva.precioTotalServicios();
+        double total = detalleReserva.precioTotalItems();
 
         assertEquals(4000.0, total, 0.001);
         verify(servicioA).precioFinal();
@@ -66,6 +65,6 @@ public class DetalleReservaTest {
 
     @Test
     void cantServicios() {
-        assertEquals(2, detalleReserva.cantServicios());
+        assertEquals(2, detalleReserva.cantItems());
     }
 }

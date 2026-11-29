@@ -12,7 +12,7 @@ public class OR implements Criterio{
   }
 
   @Override
-  public boolean satisfaceCriterio(Item cat) {
-    return crt1.satisfaceCriterio(cat) || crt2.satisfaceCriterio(cat);
+  public boolean satisfaceCriterio(Item item) {
+    return crt1.satisfaceCriterio(item) || crt2.satisfaceCriterio(item);
   }
 }

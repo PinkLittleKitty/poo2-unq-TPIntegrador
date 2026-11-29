@@ -64,11 +64,11 @@ class FormatoUtilsTest {
 
         Reserva r1 = new Reserva(mock(GestorDeDocumentos.class), mock(Usuario.class), periodo);
         r1.setFechaCompra(LocalDate.of(2026, 1, 15));
-        r1.getDetalle().agregarServicio(sB);
+        r1.getDetalle().agregarItem(sB);
 
         Reserva r2 = new Reserva(mock(GestorDeDocumentos.class), mock(Usuario.class), periodo);
         r2.setFechaCompra(LocalDate.of(2026, 1, 15));
-        r2.getDetalle().agregarServicio(sA);
+        r2.getDetalle().agregarItem(sA);
 
         gestor.addReserva(r1);
         gestor.addReserva(r2);

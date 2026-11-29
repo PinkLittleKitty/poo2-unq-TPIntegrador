@@ -5,7 +5,7 @@ import org.viajesOnline.exceptions.CompletarCampos;
 
 import java.util.Objects;
 
-public class Numerico implements TipoDato {
+public class Numerico implements Dato {
   private Integer valor;
 
   @Override

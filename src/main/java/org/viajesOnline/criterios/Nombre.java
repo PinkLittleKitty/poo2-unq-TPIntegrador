@@ -24,8 +24,8 @@ public class Nombre implements Criterio{
   }
 
   @Override
-  public boolean satisfaceCriterio(Item cat) {
-    return this.getNombre().equalsIgnoreCase(cat.getNombre());
+  public boolean satisfaceCriterio(Item item) {
+    return this.getNombre().equalsIgnoreCase(item.getNombre());
   }
 
   public String getNombre() {

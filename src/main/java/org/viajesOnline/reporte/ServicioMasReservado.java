@@ -22,7 +22,7 @@ public class ServicioMasReservado implements Reporte {
     public Map<Item, EstadisticaServicio> calcularDatos() {
         return gestorReservas.getReservas().stream()
                 .filter(r -> r.getFechaCompra() != null && periodo.incluye(r.getFechaCompra())) //r.fueCompradaEn(periodo)
-                .flatMap(r -> r.getDetalle().getServicios().stream())
+                .flatMap(r -> r.getDetalle().getItems().stream())
                 .collect(Collectors.groupingBy(Function.identity(), Collectors.collectingAndThen(
                         Collectors.toList(),
                         items -> new EstadisticaServicio(items.size(),

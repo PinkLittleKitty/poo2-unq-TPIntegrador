@@ -5,7 +5,7 @@ import org.viajesOnline.exceptions.CompletarCampos;
 import java.time.LocalDate;
 import java.util.Objects;
 
-public class Fecha implements TipoDato {
+public class Fecha implements Dato {
   private LocalDate valor;
 
   @Override

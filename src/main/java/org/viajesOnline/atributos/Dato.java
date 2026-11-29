@@ -1,5 +1,5 @@
 package org.viajesOnline.atributos;
 
-public interface TipoDato {
+public interface Dato {
   public void validar(Object valor);
 }

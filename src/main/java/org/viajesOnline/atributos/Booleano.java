@@ -4,7 +4,7 @@ import org.viajesOnline.exceptions.CompletarCampos;
 
 import java.util.Objects;
 
-public class Booleano implements TipoDato {
+public class Booleano implements Dato {
   private Boolean valor;
 
   @Override

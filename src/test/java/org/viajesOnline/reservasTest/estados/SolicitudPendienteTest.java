@@ -40,7 +40,7 @@ public class SolicitudPendienteTest {
 
         estado.agregarServicio(servicioMock, detalleReservaMock);
 
-        verify(detalleReservaMock).agregarServicio(servicioMock);
+        verify(detalleReservaMock).agregarItem(servicioMock);
     }
 
     @Test

@@ -54,7 +54,7 @@ class EstadoReservaTest {
 
         solicitudPendiente.agregarServicio(servicioMock, detalleReservaMock);
 
-        verify(detalleReservaMock, times(1)).agregarServicio(servicioMock);
+        verify(detalleReservaMock, times(1)).agregarItem(servicioMock);
     }
 
     @Test

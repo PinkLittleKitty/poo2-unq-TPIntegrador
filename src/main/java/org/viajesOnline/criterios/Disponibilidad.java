@@ -14,7 +14,7 @@ public class Disponibilidad implements Criterio{
   }
 
   @Override
-  public boolean satisfaceCriterio(Item cat) {
-    return cat.estaDisponibleEn(rangoFecha);
+  public boolean satisfaceCriterio(Item item) {
+    return item.estaDisponibleEn(rangoFecha);
   }
 }

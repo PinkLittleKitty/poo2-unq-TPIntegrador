@@ -9,16 +9,16 @@ public class AtributoDinamico {
 
   private String nombre;
   private Object valor;
-  private TipoDato tipo;
+  private Dato tipo;
 
-  public AtributoDinamico(String _nombre, Object _valor, TipoDato _tipo) {
+  public AtributoDinamico(String _nombre, Object _valor, Dato _tipo) {
     this.verificaciones(_nombre,_valor,_tipo);
     this.nombre = _nombre;
     this.valor = _valor;
     this.tipo = _tipo;
   }
 
-  private static void verificaciones(String _nombre, Object _valor, TipoDato _tipo){
+  private static void verificaciones(String _nombre, Object _valor, Dato _tipo){
     try{
       Objects.requireNonNull(_nombre);
       Validate.notBlank(_nombre);
@@ -38,7 +38,7 @@ public class AtributoDinamico {
     return valor;
   }
 
-  public TipoDato getTipo() {
+  public Dato getTipo() {
     return tipo;
   }
 }

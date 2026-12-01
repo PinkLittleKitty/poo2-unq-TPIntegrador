@@ -73,8 +73,8 @@ public class Reserva {
         estadoActual.cancelar(this);
     }
 
-    public void agregarServicio(Item servicio) {
-        estadoActual.agregarServicio(servicio, detalleReserva);
+    public void agregarServicio(Item item) {
+        estadoActual.agregarServicio(item, detalleReserva);
     }
 
     public void reembolsar() {

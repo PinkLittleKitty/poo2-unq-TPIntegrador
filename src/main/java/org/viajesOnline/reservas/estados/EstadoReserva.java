@@ -17,7 +17,7 @@ public abstract class EstadoReserva {
         r.setEstadoActual(new Cancelada());
     }
 
-    public void agregarServicio(Item servicio, DetalleReserva detalleReserva, Periodo periodo) {
+    public void agregarServicio(Item item, DetalleReserva detalleReserva, Periodo periodo) {
         throw new UnsupportedOperationException("No se pueden agregar servicios en este estado de la reserva.");
     }
 

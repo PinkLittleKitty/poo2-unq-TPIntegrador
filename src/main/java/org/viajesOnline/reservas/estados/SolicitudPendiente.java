@@ -11,16 +11,15 @@ public class SolicitudPendiente extends EstadoReserva {
     @Override
     public void siguiente(Reserva r) {
         r.decrementarCupo();
-        Confirmada confirmada = new Confirmada();
-        r.setEstadoActual(confirmada);
+        r.setEstadoActual(new Confirmada());
     }
 
     @Override
-    public void agregarServicio(Item servicio, DetalleReserva detalleReserva, Periodo periodo) {
-        if (!servicio.estaVigenteEn(periodo)) {
-            throw new IllegalArgumentException("El servicio no está vigente en el período de la reserva.");
+    public void agregarServicio(Item item, DetalleReserva detalleReserva, Periodo periodo) {
+        if (!item.estaVigenteEn(periodo)) {
+            throw new IllegalArgumentException("El item no está vigente en el período de la reserva.");
         }
-        detalleReserva.agregarItem(servicio);
+        detalleReserva.agregarItem(item);
     }
 
     @Override

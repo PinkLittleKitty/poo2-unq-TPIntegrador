@@ -10,6 +10,8 @@ import org.viajesOnline.reservas.estados.EstadoReserva;
 import org.viajesOnline.utils.Periodo;
 import org.viajesOnline.utils.Usuario;
 
+import java.time.LocalDate;
+
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
@@ -20,6 +22,7 @@ class ReservaTest {
     private EstadoReserva estadoNuevoMock;
     private ObservadorCambioEstado observerMock;
     private GestorDeDocumentos gestor;
+    private Periodo periodo;
 
     @BeforeEach
     void setUp() {
@@ -29,6 +32,10 @@ class ReservaTest {
         gestor = mock(GestorDeDocumentos.class);
         nuevaReserva = new Reserva(gestor, mock(Usuario.class), mock(Periodo.class));
         nuevaReserva.setEstadoActual(estadoMock);
+
+        Periodo periodo = new Periodo(LocalDate.of(2026, 6, 2)
+                                , LocalDate.of(2026, 6, 4));
+
     }
 
     @Test
@@ -51,7 +58,8 @@ class ReservaTest {
 
         nuevaReserva.agregarServicio(servicioMock);
 
-        verify(estadoMock, times(1)).agregarServicio(servicioMock, nuevaReserva.getDetalle());
+        verify(estadoMock, times(1))
+                .agregarServicio(servicioMock, nuevaReserva.getDetalle(), nuevaReserva.getPeriodo());
     }
 
     @Test

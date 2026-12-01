@@ -74,7 +74,7 @@ public class Reserva {
     }
 
     public void agregarServicio(Item item) {
-        estadoActual.agregarServicio(item, detalleReserva);
+        estadoActual.agregarServicio(item, detalleReserva,periodo);
     }
 
     public void reembolsar() {

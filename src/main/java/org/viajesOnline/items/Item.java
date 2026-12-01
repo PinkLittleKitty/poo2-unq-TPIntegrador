@@ -55,6 +55,10 @@ public abstract class Item {
     }
   }
 
+  public boolean estaVigenteEn(Periodo periodo) {
+    return calendarioCupos.getPeriodoVigencia().contiene(periodo);
+  }
+
   public boolean estaDisponibleEn(Periodo periodo) {
     return this.calendarioCupos.estaDisponibleEn(periodo);
   }

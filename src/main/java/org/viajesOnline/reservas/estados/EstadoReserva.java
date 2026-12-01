@@ -5,6 +5,7 @@ import org.viajesOnline.documento.GestorDeDocumentos;
 import org.viajesOnline.reservas.DetalleReserva;
 import org.viajesOnline.reservas.Reserva;
 import org.viajesOnline.reservas.ObservadorCambioEstado;
+import org.viajesOnline.utils.Periodo;
 
 public abstract class EstadoReserva {
 
@@ -16,7 +17,7 @@ public abstract class EstadoReserva {
         r.setEstadoActual(new Cancelada());
     }
 
-    public void agregarServicio(Item servicio, DetalleReserva detalleReserva) {
+    public void agregarServicio(Item servicio, DetalleReserva detalleReserva, Periodo periodo) {
         throw new UnsupportedOperationException("No se pueden agregar servicios en este estado de la reserva.");
     }
 

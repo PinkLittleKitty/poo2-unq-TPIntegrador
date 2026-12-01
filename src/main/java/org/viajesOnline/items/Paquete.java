@@ -30,6 +30,12 @@ public class Paquete extends Item {
   }
 
   @Override
+  public boolean estaVigenteEn(Periodo periodo) {
+    return super.estaVigenteEn(periodo)
+            && items.stream().allMatch(i -> i.estaVigenteEn(periodo));
+  }
+
+  @Override
   public boolean estaDisponibleEn(Periodo periodo) {
     boolean paqueteDisponible = super.estaDisponibleEn(periodo);
     boolean itemsDisponibles = !items.isEmpty() && items.stream().allMatch(i -> i.estaDisponibleEn(periodo));

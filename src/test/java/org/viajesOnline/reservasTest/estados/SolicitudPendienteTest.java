@@ -6,56 +6,88 @@ import org.viajesOnline.items.Item;
 import org.viajesOnline.documento.GestorDeDocumentos;
 import org.viajesOnline.reservas.*;
 import org.viajesOnline.reservas.estados.*;
+import org.viajesOnline.utils.Periodo;
 
+import java.time.LocalDate;
+
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.*;
 
 public class SolicitudPendienteTest {
     private SolicitudPendiente estado;
-    private Reserva contextoMock;
+    private Reserva reservaMock;
     private DetalleReserva detalleReservaMock;
     private GestorDeDocumentos gestor;
+    private Item itemMock;
+    private Periodo periodo;
 
     @BeforeEach
     void setUp() {
         estado = new SolicitudPendiente();
-        contextoMock = mock(Reserva.class);
+        reservaMock = mock(Reserva.class);
         detalleReservaMock = mock(DetalleReserva.class);
         gestor = mock(GestorDeDocumentos.class);
+        itemMock = mock(Item.class);
 
-        when (contextoMock.getDetalle()).thenReturn(detalleReservaMock);
+        when (reservaMock.getDetalle()).thenReturn(detalleReservaMock);
+
+        Periodo periodo = new Periodo(LocalDate.of(2026, 6, 2)
+                , LocalDate.of(2026, 6, 4));
     }
 
     @Test
     void siguiente() {
-        estado.siguiente(contextoMock);
+        estado.siguiente(reservaMock);
 
-        verify(contextoMock).setEstadoActual(any(Confirmada.class));
+        verify(reservaMock).setEstadoActual(any(Confirmada.class));
 
-        verify(contextoMock).decrementarCupo();
+        verify(reservaMock).decrementarCupo();
     }
 
     @Test
     void agregarServicio() {
-        Item servicioMock = mock(Item.class);
+        Item itemMock = mock(Item.class);
 
-        estado.agregarServicio(servicioMock, detalleReservaMock);
+        when(itemMock.estaVigenteEn(periodo)).thenReturn(true);
+        estado.agregarServicio(itemMock, detalleReservaMock,periodo);
 
-        verify(detalleReservaMock).agregarItem(servicioMock);
+        verify(detalleReservaMock).agregarItem(itemMock);
     }
 
     @Test
     void cancelar() {
-        estado.cancelar(contextoMock);
+        estado.cancelar(reservaMock);
 
-        verify(contextoMock).setEstadoActual(any(Cancelada.class));
+        verify(reservaMock).setEstadoActual(any(Cancelada.class));
     }
 
     @Test
     void notificar() {
         ObservadorCambioEstado observadorMock = mock(ObservadorCambioEstado.class);
 
-        estado.notificar(gestor, contextoMock, observadorMock);
+        estado.notificar(gestor, reservaMock, observadorMock);
 
-        verify(observadorMock, times(1)).reservaPendiente(contextoMock);
+        verify(observadorMock, times(1)).reservaPendiente(reservaMock);
     }
+
+    @Test
+    void solicitudPendiente_agregarServicio() {
+        EstadoReserva solicitudPendiente = new SolicitudPendiente();
+        when(itemMock.estaVigenteEn(periodo)).thenReturn(true);
+        solicitudPendiente.agregarServicio(itemMock,detalleReservaMock,periodo);
+
+        verify(detalleReservaMock, times(1)).agregarItem(itemMock);
+    }
+
+    @Test
+    void solicitudPendiente_noAgregaUnServicioNoVigenteEnElPeriodo() {
+        EstadoReserva solicitudPendiente = new SolicitudPendiente();
+        when(itemMock.estaVigenteEn(periodo)).thenReturn(false);
+
+        assertThrows(IllegalArgumentException.class,
+                () -> solicitudPendiente.agregarServicio(itemMock, detalleReservaMock, periodo));
+
+        verify(detalleReservaMock, never()).agregarItem(itemMock);
+    }
+
 }

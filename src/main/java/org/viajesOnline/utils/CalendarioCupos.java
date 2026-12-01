@@ -10,7 +10,6 @@ public class CalendarioCupos {
     private final Periodo periodoVigencia;
     private final Map<LocalDate, Cupo> cupoPorDia = new HashMap<>();
 
-    //HECHO
     public CalendarioCupos(Periodo periodo, int cupoPorDiaInicial) {
 
         this.periodoVigencia = Objects.requireNonNull(periodo,"El periodo de vigencia no puede ser nulo");

@@ -8,21 +8,29 @@ import org.viajesOnline.reservas.Reserva;
 import org.viajesOnline.reservas.ObservadorCambioEstado;
 import org.viajesOnline.reservas.DetalleReserva;
 import org.viajesOnline.reservas.estados.*;
+import org.viajesOnline.utils.Periodo;
+
+import java.time.LocalDate;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 class EstadoReservaTest {
 
-    private Item servicioMock;
+    private Item itemMock;
     private DetalleReserva detalleReservaMock;
     private GestorDeDocumentos gestor;
+    private Periodo periodo;
 
     @BeforeEach
     void setUp() {
-        servicioMock = mock(Item.class);
+        itemMock = mock(Item.class);
         detalleReservaMock = mock(DetalleReserva.class);
         gestor = mock(GestorDeDocumentos.class);
+
+
+        Periodo periodo = new Periodo(LocalDate.of(2026, 6, 2)
+                        , LocalDate.of(2026, 6, 4));
     }
 
     @Test
@@ -30,11 +38,11 @@ class EstadoReservaTest {
         EstadoReserva estadoPorDefecto = new EstadoReserva() {};
 
         assertThrows(UnsupportedOperationException.class, () -> {
-            estadoPorDefecto.agregarServicio(servicioMock, detalleReservaMock);
+            estadoPorDefecto.agregarServicio(itemMock, detalleReservaMock,periodo);
         });
 
         verifyNoInteractions(detalleReservaMock);
-        verifyNoInteractions(servicioMock);
+        verifyNoInteractions(itemMock);
     }
 
     @Test
@@ -42,7 +50,7 @@ class EstadoReservaTest {
         EstadoReserva estadoConfirmada = new Confirmada();
 
         assertThrows(UnsupportedOperationException.class, () -> {
-            estadoConfirmada.agregarServicio(servicioMock, detalleReservaMock);
+            estadoConfirmada.agregarServicio(itemMock, detalleReservaMock,periodo);
         });
 
         verifyNoInteractions(detalleReservaMock);
@@ -51,10 +59,21 @@ class EstadoReservaTest {
     @Test
     void solicitudPendiente_agregarServicio() {
         EstadoReserva solicitudPendiente = new SolicitudPendiente();
+        when(itemMock.estaVigenteEn(periodo)).thenReturn(true);
+        solicitudPendiente.agregarServicio(itemMock,detalleReservaMock,periodo);
 
-        solicitudPendiente.agregarServicio(servicioMock, detalleReservaMock);
+        verify(detalleReservaMock, times(1)).agregarItem(itemMock);
+    }
 
-        verify(detalleReservaMock, times(1)).agregarItem(servicioMock);
+    @Test
+    void solicitudPendiente_noAgregaUnServicioNoVigenteEnElPeriodo() {
+        EstadoReserva solicitudPendiente = new SolicitudPendiente();
+        when(itemMock.estaVigenteEn(periodo)).thenReturn(false);
+
+        assertThrows(IllegalArgumentException.class,
+                () -> solicitudPendiente.agregarServicio(itemMock, detalleReservaMock, periodo));
+
+        verify(detalleReservaMock, never()).agregarItem(itemMock);
     }
 
     @Test

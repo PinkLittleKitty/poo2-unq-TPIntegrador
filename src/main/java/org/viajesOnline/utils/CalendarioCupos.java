@@ -10,6 +10,7 @@ public class CalendarioCupos {
     private final Periodo periodoVigencia;
     private final Map<LocalDate, Cupo> cupoPorDia = new HashMap<>();
 
+    //HECHO
     public CalendarioCupos(Periodo periodo, int cupoPorDiaInicial) {
 
         this.periodoVigencia = Objects.requireNonNull(periodo,"El periodo de vigencia no puede ser nulo");
@@ -27,21 +28,8 @@ public class CalendarioCupos {
     }
 
     public boolean estaDisponibleEn(Periodo periodo) {
-        for (LocalDate dia : periodo.fechas()) {
-            Cupo cupo = cupoPorDia.get(dia);
-
-            if (cupo == null || cupo.getCupoDisponible() <= 0) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    /*
-    public boolean estaDisponibleEn(Periodo periodo) {
 
         Objects.requireNonNull(periodo, "El período no puede ser nulo.");
-
         //validar el null, rechazar rápido
         //si el período se sale de la vigencia, y recorrer solo si todo cae adentro.
 
@@ -57,7 +45,7 @@ public class CalendarioCupos {
             }
         }
         return true;
-    }*/
+    }
 
     public void decrementarCupo(Periodo periodo) {
         if (!estaDisponibleEn(periodo)) {
@@ -99,11 +87,10 @@ public class CalendarioCupos {
     public Periodo getPeriodoVigencia() { return  periodoVigencia; }
 
     public Cupo getCupoEn(Periodo periodo) {
-        for (LocalDate dia : periodo.fechas()) {
-            Cupo c = cupoPorDia.get(dia);
-            return c;
-        }
-        return new Cupo(0,0);
+        return periodo.fechas().stream()
+                .map(this::getCupoDelDia)
+                .min(Comparator.comparingInt(Cupo::getCupoDisponible))
+                .orElse(new Cupo(0, 0));
     }
 
     public int getCupoPorDiaInicial() {

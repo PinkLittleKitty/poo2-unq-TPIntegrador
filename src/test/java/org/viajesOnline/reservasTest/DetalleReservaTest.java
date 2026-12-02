@@ -23,13 +23,13 @@ public class DetalleReservaTest {
         periodoMock = mock(Periodo.class);
 
 
-        detalleReserva.agregarItem(servicioA);
-        detalleReserva.agregarItem(servicioB);
+        detalleReserva.agregarItem(servicioA,periodoMock);
+        detalleReserva.agregarItem(servicioB,periodoMock);
     }
 
     @Test
     public void decrementarCupo() {
-        detalleReserva.decrementarCupo(periodoMock);
+        detalleReserva.decrementarCupo();
 
         verify(servicioA, times(1)).decrementarCupo(periodoMock);
         verify(servicioB, times(1)).decrementarCupo(periodoMock);
@@ -37,7 +37,7 @@ public class DetalleReservaTest {
 
     @Test
     public void incrementarCupo() {
-        detalleReserva.incrementarCupo(periodoMock);
+        detalleReserva.incrementarCupo();
 
         verify(servicioA, times(1)).incrementarCupo(periodoMock);
         verify(servicioB, times(1)).incrementarCupo(periodoMock);

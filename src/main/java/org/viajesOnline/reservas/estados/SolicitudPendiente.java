@@ -16,10 +16,10 @@ public class SolicitudPendiente extends EstadoReserva {
 
     @Override
     public void agregarServicio(Item item, DetalleReserva detalleReserva, Periodo periodo) {
-        if (!item.estaVigenteEn(periodo)) {
+        if (!item.estaDisponibleEn(periodo)) {
             throw new IllegalArgumentException("El item no está vigente en el período de la reserva.");
         }
-        detalleReserva.agregarItem(item);
+        detalleReserva.agregarItem(item, periodo);
     }
 
     @Override

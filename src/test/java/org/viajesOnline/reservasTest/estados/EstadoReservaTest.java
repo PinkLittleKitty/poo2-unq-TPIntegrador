@@ -59,21 +59,21 @@ class EstadoReservaTest {
     @Test
     void solicitudPendiente_agregarServicio() {
         EstadoReserva solicitudPendiente = new SolicitudPendiente();
-        when(itemMock.estaVigenteEn(periodo)).thenReturn(true);
+        when(itemMock.estaDisponibleEn(periodo)).thenReturn(true);
         solicitudPendiente.agregarServicio(itemMock,detalleReservaMock,periodo);
 
-        verify(detalleReservaMock, times(1)).agregarItem(itemMock);
+        verify(detalleReservaMock, times(1)).agregarItem(itemMock, periodo);
     }
 
     @Test
     void solicitudPendiente_noAgregaUnServicioNoVigenteEnElPeriodo() {
         EstadoReserva solicitudPendiente = new SolicitudPendiente();
-        when(itemMock.estaVigenteEn(periodo)).thenReturn(false);
+        when(itemMock.estaDisponibleEn(periodo)).thenReturn(false);
 
         assertThrows(IllegalArgumentException.class,
                 () -> solicitudPendiente.agregarServicio(itemMock, detalleReservaMock, periodo));
 
-        verify(detalleReservaMock, never()).agregarItem(itemMock);
+        verify(detalleReservaMock, never()).agregarItem(itemMock,periodo);
     }
 
     @Test

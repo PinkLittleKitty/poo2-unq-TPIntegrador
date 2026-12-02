@@ -187,32 +187,32 @@ class ItemTest {
   void estaVigenteEnUnPeriodoDentroDeLaVigencia() {
     Periodo pedido = new Periodo(LocalDate.of(2026, 6, 3), LocalDate.of(2026, 6, 5));
 
-    assertTrue(item.estaVigenteEn(pedido));
+    assertTrue(item.estaDisponibleEn(pedido));
   }
 
   @Test
   void estaVigenteEnUnPeriodoIgualALaVigencia() {
-    assertTrue(item.estaVigenteEn(periodoVigente));
+    assertTrue(item.estaDisponibleEn(periodoVigente));
   }
 
   @Test
   void noEstaVigenteSiElPeriodoEmpiezaAntesDeLaVigencia() {
     Periodo pedido = new Periodo(LocalDate.of(2026, 5, 28), LocalDate.of(2026, 6, 3));
 
-    assertFalse(item.estaVigenteEn(pedido));
+    assertFalse(item.estaDisponibleEn(pedido));
   }
 
   @Test
   void noEstaVigenteSiElPeriodoTerminaDespuesDeLaVigencia() {
     Periodo pedido = new Periodo(LocalDate.of(2026, 6, 8), LocalDate.of(2026, 6, 12));
 
-    assertFalse(item.estaVigenteEn(pedido));
+    assertFalse(item.estaDisponibleEn(pedido));
   }
 
   @Test
   void noEstaVigenteSiElPeriodoEstaTotalmenteFueraDeLaVigencia() {
     Periodo pedido = new Periodo(LocalDate.of(2026, 7, 1), LocalDate.of(2026, 7, 5));
 
-    assertFalse(item.estaVigenteEn(pedido));
+    assertFalse(item.estaDisponibleEn(pedido));
   }
  }

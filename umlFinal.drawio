@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net" agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.5.2 Chrome/142.0.7444.265 Electron/39.6.1 Safari/537.36">
   <diagram name="Page-1" id="MEMsVOg9I4byTbGzPSWV">
-    <mxGraphModel dx="9092" dy="5842" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+    <mxGraphModel dx="4121" dy="2001" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -1555,7 +1555,7 @@
         <mxCell id="3w0PC8OGttbHYvOG0HIu-14" parent="3w0PC8OGttbHYvOG0HIu-12" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
           <mxGeometry height="8" width="320" y="52" as="geometry" />
         </mxCell>
-        <mxCell id="3w0PC8OGttbHYvOG0HIu-15" parent="3w0PC8OGttbHYvOG0HIu-12" style="text;strokeColor=#b85450;fillColor=#f8cecc;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ addItem (i Item) :&amp;nbsp; Void&lt;div&gt;+ delItem (i Item ) : Void&lt;/div&gt;&lt;div&gt;+ getItems( ) : [ ] Item&lt;/div&gt;&lt;div&gt;+ buscarECatalogo ( criterio Criterio) : [ ]&amp;nbsp; Item&amp;nbsp;&lt;/div&gt;&lt;div&gt;+ getInstance ( ) : Catalogo&lt;/div&gt;&lt;div&gt;&amp;nbsp; &amp;nbsp;borrarTodo ( ) : void&lt;/div&gt;" vertex="1">
+        <mxCell id="3w0PC8OGttbHYvOG0HIu-15" parent="3w0PC8OGttbHYvOG0HIu-12" style="text;strokeColor=#b85450;fillColor=#f8cecc;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ addItem (i Item) :&amp;nbsp; Void&lt;div&gt;+ delItem (i Item ) : Void&lt;/div&gt;&lt;div&gt;+ getItems( ) : [ ] Item&lt;/div&gt;&lt;div&gt;+ buscarECatalogo ( criterio Criterio) : [ ]&amp;nbsp; Item&amp;nbsp;&lt;/div&gt;&lt;div&gt;+ getInstance ( ) : Catalogo&lt;/div&gt;" vertex="1">
           <mxGeometry height="100" width="320" y="60" as="geometry" />
         </mxCell>
         <mxCell id="irFG7K8zk1i25ceh2Ghe-1" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=40;fillColor=#d5e8d4;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;strokeColor=#82b366;gradientColor=#97d077;" value="&lt;i style=&quot;font-family: Recursive; font-size: 14px; font-weight: 700;&quot;&gt;&amp;nbsp;&amp;lt;&amp;lt;Interface&amp;gt;&amp;gt;&lt;/i&gt;&lt;div style=&quot;font-family: Recursive; font-size: 14px; font-weight: 700;&quot;&gt;&lt;i&gt;Dato&lt;/i&gt;&lt;/div&gt;" vertex="1">

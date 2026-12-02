@@ -29,6 +29,12 @@ public class Paquete extends Item {
             .sum();
   }
 
+//  @Override
+//  public boolean estaVigenteEn(Periodo periodo) {
+//    return super.estaVigenteEn(periodo)
+//            && items.stream().allMatch(i -> i.estaVigenteEn(periodo));
+//  }
+
   @Override
   public boolean estaDisponibleEn(Periodo periodo) {
     boolean paqueteDisponible = super.estaDisponibleEn(periodo);

@@ -15,6 +15,11 @@ public record Periodo(LocalDate fechaInicio, LocalDate fechaFin) {
         }
     }
 
+    //evalua si la fecha del periodo se encuentra dentro de los rangos
+    public boolean contiene(Periodo unPeriodo) {
+       return incluye(unPeriodo.fechaInicio) && incluye(unPeriodo.fechaFin);
+    }
+
     public List<LocalDate> fechas() {
         return fechaInicio.datesUntil(fechaFin.plusDays(1)).toList();
     }

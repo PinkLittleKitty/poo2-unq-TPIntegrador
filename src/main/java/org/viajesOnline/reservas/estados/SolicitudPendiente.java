@@ -5,18 +5,21 @@ import org.viajesOnline.documento.GestorDeDocumentos;
 import org.viajesOnline.reservas.DetalleReserva;
 import org.viajesOnline.reservas.Reserva;
 import org.viajesOnline.reservas.ObservadorCambioEstado;
+import org.viajesOnline.utils.Periodo;
 
 public class SolicitudPendiente extends EstadoReserva {
     @Override
     public void siguiente(Reserva r) {
-        Confirmada confirmada = new Confirmada();
-        r.setEstadoActual(confirmada);
         r.decrementarCupo();
+        r.setEstadoActual(new Confirmada());
     }
 
     @Override
-    public void agregarServicio(Item servicio, DetalleReserva detalleReserva) {
-        detalleReserva.agregarItem(servicio);
+    public void agregarServicio(Item item, DetalleReserva detalleReserva, Periodo periodo) {
+        if (!item.estaDisponibleEn(periodo)) {
+            throw new IllegalArgumentException("El item no está vigente en el período de la reserva.");
+        }
+        detalleReserva.agregarItem(item, periodo);
     }
 
     @Override

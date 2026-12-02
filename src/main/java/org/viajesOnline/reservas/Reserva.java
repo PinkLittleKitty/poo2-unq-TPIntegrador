@@ -15,13 +15,11 @@ public class Reserva {
     private DetalleReserva detalleReserva = new DetalleReserva();
     private Usuario usuario;
     private GestorDeDocumentos gestor;
-    private Periodo periodo;
     private LocalDate fechaCompra;
 
-    public Reserva(GestorDeDocumentos gestor, Usuario usuario, Periodo periodo) {
+    public Reserva(GestorDeDocumentos gestor, Usuario usuario) {
         this.gestor = gestor;
         this.usuario = usuario;
-        this.periodo = periodo;
     }
 
     public void agregarObservador(ObservadorCambioEstado observador) {
@@ -61,10 +59,6 @@ public class Reserva {
         this.fechaCompra = fechaCompra;
     }
 
-    public Periodo getPeriodo() {
-        return periodo;
-    }
-
     public void siguiente() {
         estadoActual.siguiente(this);
     }
@@ -73,8 +67,8 @@ public class Reserva {
         estadoActual.cancelar(this);
     }
 
-    public void agregarServicio(Item servicio) {
-        estadoActual.agregarServicio(servicio, detalleReserva);
+    public void agregarServicio(Item item, Periodo _periodo) {
+        estadoActual.agregarServicio(item, detalleReserva,_periodo);
     }
 
     public void reembolsar() {
@@ -95,10 +89,10 @@ public class Reserva {
     }
 
     public void decrementarCupo() {
-        this.detalleReserva.decrementarCupo(this.periodo);
+        this.detalleReserva.decrementarCupo();
     }
 
     public void incrementarCupo() {
-        this.detalleReserva.incrementarCupo(this.periodo);
+        this.detalleReserva.incrementarCupo();
     }
 }

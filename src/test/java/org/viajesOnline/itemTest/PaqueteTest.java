@@ -1,4 +1,4 @@
-package org.viajesOnline.catalogoTest;
+package org.viajesOnline.itemTest;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -10,17 +10,22 @@ import org.viajesOnline.reservas.Cupo;
 import org.viajesOnline.utils.CalendarioCupos;
 import org.viajesOnline.utils.Periodo;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
 class PaqueteTest {
+
+  private CalendarioCupos calendario = mock(CalendarioCupos.class);
+  private Periodo periodo = new Periodo(LocalDate.of(2026, 6, 2)
+                            , LocalDate.of(2026, 6, 4));
+
   private Paquete paquete = new Paquete(
           "Paquete de prueba",
           "Descripción",
-          new CalendarioCupos(mock(Periodo.class), 10),
+          calendario,
           mock(Categoria.class),
           "ProveedorA"
   );
@@ -85,5 +90,102 @@ class PaqueteTest {
     assertEquals(31.275, paquete.precioFinal());
   }
 
+  // ---------- estaDisponibleEn ----------
+
+  @Test
+  void estaDisponibleSiElPaqueteYTodosSusItemsTienenCupo() {
+    paquete.agregarItem(item1);
+    paquete.agregarItem(item2);
+    when(calendario.estaDisponibleEn(periodo)).thenReturn(true);
+    when(item1.estaDisponibleEn(periodo)).thenReturn(true);
+    when(item2.estaDisponibleEn(periodo)).thenReturn(true);
+
+    assertTrue(paquete.estaDisponibleEn(periodo));
+  }
+
+  @Test
+  void noEstaDisponibleSiElCalendarioDelPaqueteNoTieneCupo() {
+    paquete.agregarItem(item1);
+    paquete.agregarItem(item2);
+    when(calendario.estaDisponibleEn(periodo)).thenReturn(false);
+    when(item1.estaDisponibleEn(periodo)).thenReturn(true);
+    when(item2.estaDisponibleEn(periodo)).thenReturn(true);
+
+    assertFalse(paquete.estaDisponibleEn(periodo));
+  }
+
+  @Test
+  void noEstaDisponibleSiAlgunItemNoTieneCupo() {
+    paquete.agregarItem(item1);
+    paquete.agregarItem(item2);
+    when(calendario.estaDisponibleEn(periodo)).thenReturn(true);
+    when(item1.estaDisponibleEn(periodo)).thenReturn(true);
+    when(item2.estaDisponibleEn(periodo)).thenReturn(false);
+
+    assertFalse(paquete.estaDisponibleEn(periodo));
+  }
+
+  @Test
+  void noEstaDisponibleSiElPaqueteNoTieneItems() {
+    when(calendario.estaDisponibleEn(periodo)).thenReturn(true);
+
+    assertFalse(paquete.estaDisponibleEn(periodo));
+  }
+
+  // ---------- decrementarCupo ----------
+
+  @Test
+  void decrementarCupoDecrementaElCalendarioDelPaqueteYElDeCadaItem() {
+    paquete.agregarItem(item1);
+    paquete.agregarItem(item2);
+
+    paquete.decrementarCupo(periodo);
+
+    verify(calendario).decrementarCupo(periodo);
+    verify(item1).decrementarCupo(periodo);
+    verify(item2).decrementarCupo(periodo);
+  }
+
+  @Test
+  void decrementarCupoSinItemsSoloDecrementaElCalendarioDelPaquete() {
+    paquete.decrementarCupo(periodo);
+
+    verify(calendario).decrementarCupo(periodo);
+    verifyNoInteractions(item1, item2);
+  }
+
+  @Test
+  void decrementarCupoNoTocaLosItemsSiElPaqueteNoTieneCupo() {
+    paquete.agregarItem(item1);
+    paquete.agregarItem(item2);
+    doThrow(new IllegalStateException("No hay cupo suficiente para el periodo solicitado"))
+            .when(calendario).decrementarCupo(periodo);
+
+    assertThrows(IllegalStateException.class, () -> paquete.decrementarCupo(periodo));
+
+    verifyNoInteractions(item1, item2);
+  }
+
+  // ---------- incrementarCupo ----------
+
+  @Test
+  void incrementarCupoIncrementaElCalendarioDelPaqueteYElDeCadaItem() {
+    paquete.agregarItem(item1);
+    paquete.agregarItem(item2);
+
+    paquete.incrementarCupo(periodo);
+
+    verify(calendario).incrementarCupo(periodo);
+    verify(item1).incrementarCupo(periodo);
+    verify(item2).incrementarCupo(periodo);
+  }
+
+  @Test
+  void incrementarCupoSinItemsSoloIncrementaElCalendarioDelPaquete() {
+    paquete.incrementarCupo(periodo);
+
+    verify(calendario).incrementarCupo(periodo);
+    verifyNoInteractions(item1, item2);
+  }
 
 }

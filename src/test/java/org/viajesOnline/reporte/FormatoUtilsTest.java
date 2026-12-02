@@ -62,13 +62,13 @@ class FormatoUtilsTest {
         ServicioIndividual sB = new ServicioIndividual("Servicio B", "Desc", new CalendarioCupos(vigencia, 10), 1, "Op", 100.0, Categoria.VUELO);
         ServicioIndividual sA = new ServicioIndividual("Servicio A", "Desc", new CalendarioCupos(vigencia, 10), 2, "Op", 100.0, Categoria.VUELO);
 
-        Reserva r1 = new Reserva(mock(GestorDeDocumentos.class), mock(Usuario.class), periodo);
+        Reserva r1 = new Reserva(mock(GestorDeDocumentos.class), mock(Usuario.class));
         r1.setFechaCompra(LocalDate.of(2026, 1, 15));
-        r1.getDetalle().agregarItem(sB);
+        r1.agregarServicio(sB,vigencia);
 
-        Reserva r2 = new Reserva(mock(GestorDeDocumentos.class), mock(Usuario.class), periodo);
+        Reserva r2 = new Reserva(mock(GestorDeDocumentos.class), mock(Usuario.class));
         r2.setFechaCompra(LocalDate.of(2026, 1, 15));
-        r2.getDetalle().agregarItem(sA);
+        r2.agregarServicio(sA,vigencia);
 
         gestor.addReserva(r1);
         gestor.addReserva(r2);

@@ -10,6 +10,8 @@ import org.viajesOnline.reservas.estados.EstadoReserva;
 import org.viajesOnline.utils.Periodo;
 import org.viajesOnline.utils.Usuario;
 
+import java.time.LocalDate;
+
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
@@ -20,6 +22,7 @@ class ReservaTest {
     private EstadoReserva estadoNuevoMock;
     private ObservadorCambioEstado observerMock;
     private GestorDeDocumentos gestor;
+    private Periodo periodo;
 
     @BeforeEach
     void setUp() {
@@ -27,8 +30,12 @@ class ReservaTest {
         estadoNuevoMock = mock(EstadoReserva.class);
         observerMock = mock(ObservadorCambioEstado.class);
         gestor = mock(GestorDeDocumentos.class);
-        nuevaReserva = new Reserva(gestor, mock(Usuario.class), mock(Periodo.class));
+        nuevaReserva = new Reserva(gestor, mock(Usuario.class));
         nuevaReserva.setEstadoActual(estadoMock);
+
+        Periodo periodo = new Periodo(LocalDate.of(2026, 6, 2)
+                                , LocalDate.of(2026, 6, 4));
+
     }
 
     @Test
@@ -48,10 +55,12 @@ class ReservaTest {
     @Test
     void agregarServicio() {
         Item servicioMock = mock(Item.class);
+        Periodo p = mock(Periodo.class);
 
-        nuevaReserva.agregarServicio(servicioMock);
+        nuevaReserva.agregarServicio(servicioMock, p);
 
-        verify(estadoMock, times(1)).agregarServicio(servicioMock, nuevaReserva.getDetalle());
+        verify(estadoMock, times(1))
+                .agregarServicio(servicioMock, nuevaReserva.getDetalle(), p);
     }
 
     @Test
@@ -90,14 +99,9 @@ class ReservaTest {
         Item servicioMock = mock(Item.class);
         when(servicioMock.precioFinal()).thenReturn(100.0);
 
-        nuevaReserva.getDetalle().agregarItem(servicioMock);
+        nuevaReserva.getDetalle().agregarItem(servicioMock, mock(Periodo.class));
 
         assertEquals(100.0f, nuevaReserva.precioFinalReserva());
-    }
-
-    @Test
-    void getPeriodo() {
-        assertNotNull(nuevaReserva.getPeriodo());
     }
 
     @Test

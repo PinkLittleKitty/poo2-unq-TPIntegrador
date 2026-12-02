@@ -29,7 +29,7 @@ class ReportesVisitorTest {
     private GestorReservas gestorReservas = GestorReservas.getInstance();
 
     private Reserva crearReserva(LocalDate fechaCompra) {
-        Reserva r = new Reserva(mock(GestorDeDocumentos.class), mock(Usuario.class), periodoReporte);
+        Reserva r = new Reserva(mock(GestorDeDocumentos.class), mock(Usuario.class));
         r.setFechaCompra(fechaCompra);
         return r;
     }
@@ -98,23 +98,23 @@ class ReportesVisitorTest {
         packEscapadaUrbana.darDescuento(10);
 
         Reserva r1 = crearReserva(LocalDate.of(2026, 1, 12));
-        r1.getDetalle().agregarItem(packEscapadaUrbana);
-        r1.getDetalle().agregarItem(hotelCentral);
+        r1.getDetalle().agregarItem(packEscapadaUrbana,periodoReporte);
+        r1.getDetalle().agregarItem(hotelCentral,periodoReporte);
 
         Reserva r2 = crearReserva(LocalDate.of(2026, 1, 15));
-        r2.getDetalle().agregarItem(packEscapadaUrbana);
-        r2.getDetalle().agregarItem(hotelCentral);
-        r2.getDetalle().agregarItem(excursionMuseo);
+        r2.getDetalle().agregarItem(packEscapadaUrbana,periodoReporte);
+        r2.getDetalle().agregarItem(hotelCentral,periodoReporte);
+        r2.getDetalle().agregarItem(excursionMuseo,periodoReporte);
 
         Reserva r3 = crearReserva(LocalDate.of(2026, 1, 20));
-        r3.getDetalle().agregarItem(packEscapadaUrbana);
+        r3.getDetalle().agregarItem(packEscapadaUrbana,periodoReporte);
 
         Reserva reservaSinFecha = crearReserva(null);
-        reservaSinFecha.getDetalle().agregarItem(trasladoAeropuerto);
+        reservaSinFecha.getDetalle().agregarItem(trasladoAeropuerto,periodoReporte);
 
         Reserva reservaFueraDePeriodo = crearReserva(LocalDate.of(2026, 2, 20));
         reservaFueraDePeriodo.setFechaCompra(LocalDate.of(2026, 2, 10));
-        reservaFueraDePeriodo.getDetalle().agregarItem(trasladoAeropuerto);
+        reservaFueraDePeriodo.getDetalle().agregarItem(trasladoAeropuerto,periodoReporte);
 
         catalogo.addItem(hotelCentral);
         catalogo.addItem(excursionMuseo);
